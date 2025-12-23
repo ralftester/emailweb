@@ -78,7 +78,7 @@ function progreset2(id) {
     }
 }
 
-$(".accordion-item-ggl").click(function () {
+  $(".accordion-item-ggl").click(function () {
     const arrow = $($(this)[0]).find($("i"));
     const accrInner = $($(this)[0]).find($(".accordion-item-inner"));
 
@@ -99,4 +99,33 @@ $(".accordion-item-ggl").click(function () {
     /*SET ARROW */
 
     accrInner.fadeToggle(300);
+  });
+
+document.addEventListener('DOMContentLoaded', () => {
+    const alertPlaceholder = document.querySelector('.alert-placeholder');
+    const signinForm = document.getElementById('signin-form');
+    const registerForm = document.getElementById('register-form');
+
+    const showMessage = (message) => {
+        if (!alertPlaceholder) return;
+        alertPlaceholder.innerHTML = `<div class="alert-message">${message}</div>`;
+    };
+
+    if (signinForm) {
+        signinForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const emailInput = signinForm.querySelector('input[type="email"]');
+            const emailValue = emailInput ? emailInput.value : '';
+            showMessage(`No account found for ${emailValue || 'this email'} yet. Sign-in will be available when GetInbox Live launches.`);
+        });
+    }
+
+    if (registerForm) {
+        registerForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const emailInput = registerForm.querySelector('input[type="email"]');
+            const emailValue = emailInput ? emailInput.value : '';
+            showMessage(`Registrations are not open yet. We could not create ${emailValue || 'your inbox'} because the service is still being prepared.`);
+        });
+    }
 });

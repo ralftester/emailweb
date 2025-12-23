@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gmail: Free, Private & Secure Email | Google Workspace</title>
+    <title>GetInbox Live | Private email with simple sign-in</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script src="https://kit.fontawesome.com/19faedb160.js" crossorigin="anonymous"></script>
@@ -21,70 +21,112 @@
 <body>
     <nav class="d-flex justify-content-between flex-row w-100">
         <div class="nav-logo d-flex justify-content-center align-items-center">
-            <img src="images/logo-gmail.png" alt="" />
-            <span class="mx-3">Gmail</span>
+            <div class="brand-icon d-flex justify-content-center align-items-center"><i class="fa-solid fa-inbox"></i></div>
+            <span class="mx-3">getinbox.live</span>
         </div>
         <div class="nav-items d-flex justify-content-center align-items-center">
             <ul class="d-flex flex-row align-items-center justify-content-center">
                 <li>
-                    <a class="button-google border-0 d-none d-md-inline" href="www.gmail.com">For Work</a>
+                    <a class="button-google border-0 d-none d-md-inline" href="#features">Features</a>
                 </li>
                 <li>
-                    <a class="button-google clr-blue" href="www.gmail.com">Sign in</a>
+                    <a class="button-google clr-blue" href="#login-card">Sign in</a>
                 </li>
                 <li>
-                    <a class="button-google bg-blue text-light d-none d-lg-inline" href="www.gmail.com">Create an
+                    <a class="button-google bg-blue text-light d-none d-lg-inline" href="#login-card">Create an
                         account</a>
                     <a class="
                 button-google
                 bg-blue
                 text-light
                 d-none d-md-inline d-lg-none
-              " href="www.gmail.com">Get Mail</a>
+              " href="#login-card">Get started</a>
                 </li>
             </ul>
         </div>
     </nav>
 
-    <div class="section row m-0 section-first" style="padding-top: 10rem">
+    <div class="section row m-0 section-first" id="login-card" style="padding-top: 10rem">
         <div class="
-          col-12 col-xl-5
+          col-12 col-xl-6
           d-flex
           flex-column
           justify-content-center
           align-items-center align-items-xl-baseline
+          pe-xl-5
         ">
             <div class="thirded">
                 <div class="pr-thirded">
-                    <h1 class="mb-5">Secure, smart, and easy to use email</h1>
+                    <h1 class="mb-4">Welcome to GetInbox Live</h1>
                     <p class="">
-                        Get more done with Gmail. Now integrated with Google Chat, Google
-                        Meet, and more, all in one place.
+                        A focused inbox that keeps distractions away. Personal domains, smart filtering, and
+                        privacy-first defaults so your messages stay yours.
                     </p>
+                    <div class="gi-badges d-flex flex-row">
+                        <span class="badge rounded-pill">Custom domains</span>
+                        <span class="badge rounded-pill">Fast search</span>
+                        <span class="badge rounded-pill">Zero-tracking</span>
+                    </div>
                 </div>
 
                 <ul class="d-flex flex-row">
                     <li>
-                        <a class="button-google bg-blue text-light d-inline-block" href="www.gmail.com">Create an
-                            account</a>
+                        <a class="button-google bg-blue text-light d-inline-block" href="#login-card">Launch GetInbox</a>
                     </li>
                     <li>
-                        <a class="button-google border-0 d-inline-block" href="www.gmail.com">For work</a>
+                        <a class="button-google border-0 d-inline-block" href="#features">Why choose us?</a>
                     </li>
                 </ul>
             </div>
         </div>
         <div class="
-          col-12 col-xl-7
+          col-12 col-xl-6
           d-flex
           justify-content-center justify-content-xl-end
           p-0
         ">
-            <img src="images/gmail-f-section-img.webp" alt="" />
+            <div class="auth-card shadow">
+                <div class="auth-card-header">
+                    <h2>Sign in or create an account</h2>
+                    <p>Authentication is coming soon. Try the forms below to see how we will notify you.</p>
+                </div>
+                <div class="auth-body">
+                    <form id="signin-form" class="auth-form">
+                        <div class="mb-3">
+                            <label class="form-label" for="signin-email">Email</label>
+                            <input id="signin-email" name="email" type="email" class="form-control" placeholder="you@getinbox.live" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="signin-password">Password</label>
+                            <input id="signin-password" name="password" type="password" class="form-control" placeholder="••••••••" required />
+                        </div>
+                        <button class="button-google bg-blue text-light w-100" type="submit">Sign in</button>
+                    </form>
+                    <div class="divider my-4"><span>or</span></div>
+                    <form id="register-form" class="auth-form">
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label" for="register-name">Full name</label>
+                                <input id="register-name" name="name" type="text" class="form-control" placeholder="Alex Doe" required />
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label class="form-label" for="register-handle">Preferred handle</label>
+                                <input id="register-handle" name="handle" type="text" class="form-control" placeholder="yourname" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="register-email">Email</label>
+                            <input id="register-email" name="email" type="email" class="form-control" placeholder="you@getinbox.live" required />
+                        </div>
+                        <button class="button-google border-0 w-100" type="submit">Create my inbox</button>
+                    </form>
+                    <div class="alert-placeholder" role="status" aria-live="polite"></div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="
+    <div id="features" class="
         section
         row
         mt-5
